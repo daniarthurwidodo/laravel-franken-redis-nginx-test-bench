@@ -1,0 +1,33 @@
+{
+    # Global options
+    admin 0.0.0.0:2019
+    log {
+        output stderr
+        level INFO
+    }
+}
+
+:80 {
+    root * /app/public
+    php_server
+    
+    # Handle Laravel routes
+    try_files {path} {path}/ /index.php?{query}
+    
+    # Security headers
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer-when-downgrade
+    }
+    
+    # Enable compression
+    encode gzip zstd
+    
+    # Logging
+    log {
+        output stderr
+        format console
+    }
+}
